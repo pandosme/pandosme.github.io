@@ -31,7 +31,6 @@ highlighter-theme: monokai
 date_format: "%Y-%m-%d"
 plugins:
   - jekyll-feed
-google_analytics: G-VN3ZB798ZP
 # Self-hosted Umami (page views). Leave website id empty to disable.
 umami_url: https://stats.juhlin.me
 umami_website_id: "03deb300-9176-470c-ba2f-eace2bd639bb"
