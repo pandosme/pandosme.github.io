@@ -25,7 +25,6 @@ Sometimes the best solutions are the ones you don't have to think about. Install
 
 Ready to set it up? The complete guide includes installation steps, MQTT topics, integration examples, and troubleshooting tips.
 
-**[Download ZIP file](https://www.dropbox.com/scl/fi/4h96dk67d2mi3d89rkfco/birds.zip?rlkey=gkm4svh02mhmi1ro14vm58ego&dl=1)**
+**[Download ZIP file](https://dl.juhlin.me/birds)**
 
 *Small sensors solving real problems—one detection at a time.*
-![image](https://api.juhlin.me/image/birds)

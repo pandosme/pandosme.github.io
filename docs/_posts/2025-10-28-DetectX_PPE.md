@@ -18,7 +18,7 @@ Upon detection, the ACAP can trigger an event, send an MQTT message with boundin
 
 ![Example]({{ site.url }}/assets/ppe_demo.png)
 
-### [Download DetectX PPE](https://www.dropbox.com/scl/fi/4xepl6iq9bzifi5uuf68a/PPE.zip?rlkey=on4ckeqys327lfcdl58xoofwk&dl=1)
+### [Download DetectX PPE](https://dl.juhlin.me/detectx-ppe)
 
 *Note that the start up time before the ACAP gets responsive may take up to 30-45 seconds (it is loading the model into the memory).*
 
@@ -58,4 +58,3 @@ Refer to [DetectX: COCO](https://github.com/pandosme/DetectX) for usage and inte
 
 ---
 
-![image](https://api.juhlin.me/image/ppe)

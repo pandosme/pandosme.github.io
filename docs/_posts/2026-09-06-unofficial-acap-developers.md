@@ -65,4 +65,3 @@ A few things stood out putting this together. The Rust tooling — acap-rs, carg
 
 This list will be wrong the moment someone new pushes a repo. If that's you, or you know of one missing, [open an issue](https://github.com/pandosme/pandosme.github.io/issues) or reach out.
 
-![image](https://api.juhlin.me/image/unofficial-acap-devs)

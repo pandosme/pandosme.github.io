@@ -29,8 +29,3 @@ When ADM5 or ADMx cannot be used as an Axis device provisioning tool, scripting 
 {% include youtube.html id="38pktKDa_2M" %}
 
 <br/>
-![image](https://api.juhlin.me/image/provisioning)
-
-
-
-

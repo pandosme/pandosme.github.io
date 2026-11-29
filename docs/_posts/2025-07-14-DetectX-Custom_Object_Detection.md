@@ -19,5 +19,4 @@ Please watch the video to understand the process
 ### [Legacy DetectX YOLOv5 release](https://github.com/pandosme/DetectX/tree/v4.1.1)
 <br>
 There you will find the legacy instructions for training the model and building the ACAP. The [current DetectX repository](https://github.com/pandosme/DetectX) contains the updated YOLOv8 workflow.
-![image](https://api.juhlin.me/image/yolo5)
 

@@ -35,8 +35,7 @@ The app also includes a microphone calibration test to help check audio input an
 ## Get Voice Command
 
 - **[Voice Command — source on GitHub](https://github.com/pandosme/Voice-Command)**, open source. Pull requests welcome.
-- **[Download pre-compiled ACAP](https://www.dropbox.com/scl/fi/luhpyx3hlf782hc5sqytw/Voice-Command.zip?rlkey=2xzdsypd4qw03t1hsy0xzrgfn&st=gawa85br&dl=1)** if you just want to install it.
+- **[Download pre-compiled ACAP](https://dl.juhlin.me/voice-command)** if you just want to install it.
 
 If this is useful, consider [buying me a coffee](https://buymeacoffee.com/fredjuhlinl).
 
-![image](https://api.juhlin.me/image/voice-transcript)

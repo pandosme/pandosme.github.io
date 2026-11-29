@@ -128,6 +128,3 @@ The payload decoder translates the compact binary uplink into structured JSON wi
 Once uplinks arrive at your network server, a straightforward pipeline using Node-RED, InfluxDB, and Grafana gives you live dashboards and historical trend analysis. The JavaScript decoder from the ACAP makes it simple to parse payloads in a Node-RED function node and write the counts to InfluxDB time-series fields.
 
 ---
-
-
-![image](https://api.juhlin.me/image/ai-b100-lora)

@@ -30,4 +30,3 @@ You only need one Inference Hub in your network, but you can run the client on a
 - **Throughput limits:** The hub can only process a few requests in parallel (default: 3); very large fleets may need multiple hubs.
 
 With DetectX Inference Hub, you can modernize your entire camera fleet with custom AI—quickly, flexibly, and affordably.
-![image](https://api.juhlin.me/image/hub)

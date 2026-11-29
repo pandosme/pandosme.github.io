@@ -36,5 +36,3 @@ Most ACAP development happens inside a small group of specialists. Vibe coding o
 It won't replace real development work. But for prototyping ideas and solving specific problems, it's a surprisingly capable shortcut.
 
 *Give it a try. You might be surprised what you can build.*  
-
-![image](https://api.juhlin.me/image/vibe-coding)

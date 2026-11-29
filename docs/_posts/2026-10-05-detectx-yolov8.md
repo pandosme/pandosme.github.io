@@ -31,5 +31,3 @@ Use the supplied exporter: the standard Ultralytics TFLite export does not produ
 This is a new model pipeline, not a drop-in application upgrade. DetectX 5.x cannot load your old YOLOv5 model. Reuse your labeled dataset to train a YOLOv8 model, then export it with the updated tools. Existing YOLOv5 deployments can remain on the frozen [DetectX 4.1.1 release](https://github.com/pandosme/DetectX/tree/v4.1.1), but that line is no longer maintained.
 
 For training, export and installation details, follow the [YOLOv8 training and build guide](https://github.com/pandosme/DetectX/blob/main/Train-Build.md). Start with one camera and verify its detections before migrating a deployment.
-
-![image](https://api.juhlin.me/image/detectx-yolov8)
