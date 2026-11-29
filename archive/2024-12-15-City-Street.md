@@ -16,6 +16,3 @@ The model is trained the dataset https://universe.roboflow.com/simone-bernabe/sm
   
 ### [GitHub Repository](https://github.com/pandosme/CityStreet)
 <br/>
-![image](https://api.juhlin.me/image/citystreets)
-
-

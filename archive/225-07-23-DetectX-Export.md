@@ -18,5 +18,3 @@ Version 3.5.0 extends the use cases.  By adding the ability to export detected c
   - Configurable export throttling to prevent bursts and control image delivery rate.
 
 For more information and to download the latest version, visit the [DetectX GIT repository](https://github.com/pandosme/DetectX).
-
-![image](https://api.juhlin.me/image/geospace)

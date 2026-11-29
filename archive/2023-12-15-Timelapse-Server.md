@@ -25,6 +25,3 @@ Features:
 ## [Installation instructions](https://github.com/pandosme/timelapse-server)
 
 {% include youtube.html id="1AwLA3Yd9QU" %}
-
-  
-![image](https://api.juhlin.me/image/timelapse-server)

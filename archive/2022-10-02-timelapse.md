@@ -52,4 +52,3 @@ A convenient way of adding user-defined timers.  An alternative way is to add th
 Setting the cameras Geolocation makes it possible to trigger on Sun Noon.  It also enables a way to filter image capture between dawn-dusk or sunrise-sunset.
 
 <br/>
-![image](https://api.juhlin.me/image/timelapse)
