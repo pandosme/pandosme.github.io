@@ -1,0 +1,87 @@
+# News entries for /news/. Newest first (the page also sorts by date).
+#
+# Fields:
+#   date:  YYYY-MM-DD                      (required)
+#   type:  acap | axis-os | node-red | other   (required, drives label + filter)
+#   title: Short headline                  (required)
+#   text:  One or two sentences, Markdown OK (required)
+#   link:  URL or /path to read more       (optional)
+#   version: e.g. "3.2.0"                  (optional, shown as a badge)
+#
+# Add a new type: add it here AND in news_types below.
+#
+# Items older than max_age_days are hidden automatically (build time + in the
+# browser). They can stay in this file as history.
+max_age_days: 90
+
+news_types:
+  - id: acap
+    label: ACAP update
+  - id: axis-os
+    label: AXIS OS
+  - id: node-red
+    label: Node-RED
+  - id: other
+    label: Other
+
+items:
+  - date: 2026-11-29
+    type: acap
+    title: Timelapse V3 3.2.0
+    version: "3.2.0"
+    text: Archives and downloads get date-based names (`Name_YYYY-MM-DD_7days.mp4`). Each archive is verified against its frame index after encoding, and a new live recording starts at the local calendar cutoff even when the encoder is busy.
+    link: /acap/2026/08/08/Timelapse3.html
+
+  - date: 2026-11-26
+    type: acap
+    title: "DataQ 4.0.1: package renamed to dataq"
+    version: "4.0.1"
+    text: "Breaking change: the package is renamed from `DataQ` to `dataq`, so 4.x is not an in-place upgrade. Install 3.5.0 first, download the settings, uninstall, install 4.0.1 and upload the settings. The app URL becomes `/local/dataq/`. The ZIP also has DataQ Radar 3.1.5. AXIS OS 13 support is planned for 5.0.0."
+    link: /acap/2025/01/18/DataQ.html
+
+  - date: 2026-11-21
+    type: acap
+    title: Out of Place 1.0.0
+    version: "1.0.0"
+    text: New ACAP that reports when something is left behind, taken away or moved in the scene and stays that way. People, vehicles and lighting changes are ignored. Reports go out as a camera event and on MQTT, with a before and after image. Runs on the camera with no neural network. Formerly called Scene Change.
+
+  - date: 2026-10-21
+    type: acap
+    title: Voice Command 1.3.0
+    version: "1.3.0"
+    text: Keyword-gated spoken commands published over MQTT. The camera runs voice activity detection, and only speech is sent to an external Wyoming Whisper server. Includes a guided microphone test that suggests gain settings. General transcription is removed.
+    link: https://github.com/pandosme/Voice-Command/releases/tag/1.3.0
+
+  - date: 2026-10-13
+    type: acap
+    title: HandGesture 5.0.0
+    version: "5.0.0"
+    text: Retrained hand detector and gesture classifier. Each hand is cropped from full-resolution video, so accuracy on real hands is 93–96 % (up from about 74 %) and distant hands are found. 15 gestures, a configurable gesture threshold, and time-based voting so passing hand shapes do not fire events.
+    link: /acap/2024/09/13/Hand-Gestures.html
+
+  - date: 2026-09-02
+    type: acap
+    title: AI-B100 AOA and AI-B100 Radar 2.0.0
+    version: "2.0.0"
+    text: Both LoRaWAN apps for the AI-B100 bridge reach 2.0.0. AOA adds Occupancy In Area and Presence Alert next to Counting. The new Radar variant counts humans and vehicles across directional lines on Axis radar devices. Only numeric data leaves the camera.
+    link: /acap/2026/03/18/axis-aoa-counter-lorawan.html
+
+  - date: 2026-04-15
+    type: acap
+    title: DataQ 3.2.0 released
+    version: "3.2.0"
+    text: Occupancy updated with multi-area and selectable output modes.
+    link: /acap/2025/01/18/DataQ.html
+
+  - date: 2026-03-02
+    type: acap
+    title: DataQ Radar available
+    text: DataQ now includes a radar variant (DataQ Radar) for Axis D2110 Radar (armv7hf) and Axis D2210 Radar (aarch64). The `.eap` files are included in the DataQ download ZIP.
+    link: /acap/2025/01/18/DataQ.html
+
+  - date: 2026-02-21
+    type: acap
+    title: DataQ 3.0.0 released
+    version: "3.0.0"
+    text: New Advanced Settings features including Perspective Guard, Object Stitching, and Tracker Predictions for smoother, more accurate object tracking.
+    link: /acap/2025/01/18/DataQ.html
