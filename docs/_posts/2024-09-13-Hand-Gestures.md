@@ -10,6 +10,8 @@ image: /assets/hand_gestures.png
 DetectX Hand Gesture is an ACAP to be installed in Axis Communications Cameras.  It provides real-time detection designed for users to communicate with a system using hand gestures.
 **Intended for system integrators**, all outputs are designed for machine-to-machine (M2M) workflows, with flexible configuration from a built-in web UI and standards-based output via MQTT, ONVIF, or HTTP.
 
+{% include get-acap.html dl="hand-gestures-artpec8|ARTPEC-8,hand-gestures-artpec9|ARTPEC-9" github="https://github.com/pandosme/HandGesture" note="ARTPEC-9 requires AXIS OS 13 or later." %}
+
 The ACAP is based on the open-source ACAP [DetectX](https://pandosme.github.io/acap/2025/07/13/DetectX-Custom_Object_Detection.html) that enables running custom object detection models in Axis cameras.
 
 Examples of use cases are:
@@ -24,8 +26,6 @@ Examples of use cases are:
 ### Demonstration video
 Sorry if the ACAP will obscure the hand gestures but you can still see what I am doing in the window.  
 {% include youtube.html id="GYcOC71_BoM" %}
-
-### [Download ACAP](https://dl.juhlin.me/hand-gestures)
 
 _Note that the ACAP will be non-responsive the initial 15-20 seconds when it is loading the model into the camera._
 

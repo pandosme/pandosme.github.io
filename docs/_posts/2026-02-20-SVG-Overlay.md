@@ -11,7 +11,7 @@ Sometimes the most useful camera feature is one that lets you add your own visua
 
 ![User interface](/assets/svg-dashboard.png)
 
-**[Download pre-compiled ACAP](https://dl.juhlin.me/svg-overlay)**
+{% include get-acap.html dl="svg-overlay|SVG Overlay (ZIP)" github="https://github.com/pandosme/overlay" note="The ZIP has .eap files for aarch64 and armv7hf." %}
 
 ---
 
@@ -102,7 +102,6 @@ Download the ZIP, unpack it, and install the `.eap` for your camera architecture
 | `SVG_Overlay_2_0_0_aarch64.eap` | 64-bit cameras (most current models) |
 | `SVG_Overlay_2_0_0_armv7hf.eap` | 32-bit cameras (older models) |
 
-**[Source code on GitHub](https://github.com/pandosme/overlay)**
 
 ---
 

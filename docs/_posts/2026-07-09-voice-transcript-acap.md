@@ -9,6 +9,8 @@ image: /assets/voice-transcript.png
 
 **Voice Command** turns an Axis device with a microphone into a voice command input for your automations. It is designed to recognize short spoken commands and publish matching commands over MQTT—not to provide general-purpose or long-form transcription.
 
+{% include get-acap.html dl="voice-command-eap|.eap (aarch64),voice-command|ZIP (aarch64 + armv7hf)" github="https://github.com/pandosme/Voice-Command" note="Needs an external Wyoming Whisper server and an MQTT broker, see Requirements." %}
+
 ## How it works
 
 - The ACAP captures audio from the Axis device's microphone and uses Silero VAD on-device to detect and segment speech.
@@ -34,8 +36,6 @@ The app also includes a microphone calibration test to help check audio input an
 
 ## Get Voice Command
 
-- **[Voice Command — source on GitHub](https://github.com/pandosme/Voice-Command)**, open source. Pull requests welcome.
-- **[Download pre-compiled ACAP](https://dl.juhlin.me/voice-command)** if you just want to install it.
+The download and the source are at the top of this page. Voice Command is open source; pull requests are welcome.
 
 If this is useful, consider [buying me a coffee](https://buymeacoffee.com/fredjuhlinl).
-

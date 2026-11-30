@@ -16,9 +16,9 @@ This ACAP application builds on the [DetectX base model](https://github.com/pand
 
 Upon detection, the ACAP can trigger an event, send an MQTT message with bounding box data, or upload a cropped detection image to an HTTP endpoint or MQTT broker.
 
-![Example]({{ site.url }}/assets/ppe_demo.png)
+{% include get-acap.html dl="detectx-ppe|DetectX PPE (ZIP)" github="https://github.com/pandosme/DetectX" %}
 
-### [Download DetectX PPE](https://dl.juhlin.me/detectx-ppe)
+![Example]({{ site.url }}/assets/ppe_demo.png)
 
 *Note that the start up time before the ACAP gets responsive may take up to 30-45 seconds (it is loading the model into the memory).*
 
@@ -57,4 +57,3 @@ Refer to [DetectX: COCO](https://github.com/pandosme/DetectX) for usage and inte
 *Note:* ARTPEC-9 provides enhanced inference performance and supports larger model inputs for improved accuracy.
 
 ---
-

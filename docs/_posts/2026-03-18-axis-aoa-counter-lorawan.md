@@ -15,7 +15,8 @@ Axis cameras running Axis Object Analytics can count people, vehicles, and other
 
 ## Get Started
 
-- **[AI-B100 AOA Counter ACAP — source code on GitHub](https://github.com/pandosme/AI-B100)**
+{% include get-acap.html dl="ai-b100-aoa-aarch64|AOA Counter (aarch64),ai-b100-aoa-armv7hf|AOA Counter (armv7hf)" github="https://github.com/pandosme/AI-B100" %}
+
 - **AI-B100 hardware** — contact [ai-b100@ai-embedded.se](mailto:ai-b100@ai-embedded.se) or visit [www.ai-embedded.se](https://www.ai-embedded.se)
 
 ---

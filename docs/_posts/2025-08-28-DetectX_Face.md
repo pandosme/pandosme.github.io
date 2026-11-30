@@ -13,7 +13,7 @@ image: /assets/face_capture.png
 ACAP based on [DetectX](https://github.com/pandosme/DetectX) with a object-detectio model trained on a custom version of WIDER-FACE dataset.<br>
 The ACAP detects faces and can send events or cropped image of the face to an HTTP service or MQTT client.  
 
-### [Download DetectX Face](https://dl.juhlin.me/detectx-face)
+{% include get-acap.html dl="detectx-face|DetectX Face (ZIP)" github="https://github.com/pandosme/DetectX" %}
 
 *Note that the start up time before the ACAP gets responsive may take up to 30-45 seconds (it is loading the model into the memory).*
 ***

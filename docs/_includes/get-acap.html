@@ -1,0 +1,21 @@
+{%- comment -%}
+  Download / source box shown near the top of ACAP posts.
+  dl:     comma-separated "<dl.juhlin.me id>|<label>" pairs, e.g. "detectx-artpec8|ARTPEC-8,detectx-artpec9|ARTPEC-9"
+  github: repository URL (optional)
+  note:   short line under the buttons (optional)
+{%- endcomment -%}
+<div class="get-acap">
+  {%- if include.dl -%}
+  {%- assign items = include.dl | split: "," -%}
+  {%- for item in items -%}
+  {%- assign parts = item | strip | split: "|" %}
+  <a class="get-acap-btn" href="https://dl.juhlin.me/{{ parts[0] | strip }}">&#11015; Download {{ parts[1] | strip }}</a>
+  {%- endfor -%}
+  {%- endif -%}
+  {%- if include.github %}
+  <a class="get-acap-btn get-acap-btn--github" href="{{ include.github }}">Source on GitHub</a>
+  {%- endif -%}
+  {%- if include.note %}
+  <div class="get-acap-note">{{ include.note }}</div>
+  {%- endif %}
+</div>

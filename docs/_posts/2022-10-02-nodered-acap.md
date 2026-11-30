@@ -9,6 +9,8 @@ image: /assets/node-red-contrib-host.JPG
 [Node-RED](https://nodered.org) is a programming tool for wiring together hardware devices, APIs and online services in new and interesting
 ways. It provides a browser-based editor that makes it easy to wire together flows using the wide range of nodes in the palette that can be deployed to its runtime in a single-click. 
 
+{% include get-acap.html dl="nodered-installer|Node-RED Installer (ZIP)" note="Requires an SD card with exec enabled, see Installation below." %}
+
 Node-RED is typically installed on a computer or server such as Linux, Windows, 
 Rasberry Pi or similar.  This is the common way to deploy Node-RED.  There maybe cases where Node-RED is needed for a 
 specific solution with an Axis device and there are no other hosts available than the Axis device.  
@@ -35,8 +37,7 @@ Please read the help/documentation on each node for detailed information.  Impor
 - Node-RED Installer ACAP
 - Internet connection during installation
 
-### [Download Node-RED Installer](https://dl.juhlin.me/nodered-installer)
-Pre-installed nodes:
+### Pre-installed nodes
 - node-red-contrib-axis-host
 - node-red-contrib-axis-com
 - node-red-dashboard
@@ -89,6 +90,3 @@ It may take a couple of minutes before the upgrade is complete.
 
 ## Security recommendations
 Node-RED on an Axis device does not use the device's HTTP server nor the device's user authentication.   Anyone with access to the Axis device may use a Browser to access Node-RED.  It is highly recommended that you add credentials.  Node-RED describes this on [https://nodered.org/docs/user-guide/runtime/securing-node-red](https://nodered.org/docs/user-guide/runtime/securing-node-red).  By importing the example flow "Securing NodeRED" provides a way to edit the settings.js file.
-
-<br/>
-![image](https://api.aintegration.team/image/nodered-acap)

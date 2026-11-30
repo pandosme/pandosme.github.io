@@ -9,6 +9,8 @@ image: /assets/yolov8.png
 
 Have a YOLOv8 model trained to detect the objects that matter to your application? **DetectX 5.x** runs an exported, quantized TFLite version of that model on an Axis camera, without a separate inference server. Integrators can use the detections through MQTT, ONVIF events or HTTP.
 
+{% include get-acap.html dl="detectx-artpec8|DetectX (ARTPEC-8),detectx-artpec9|DetectX (ARTPEC-9)" github="https://github.com/pandosme/DetectX" %}
+
 > **ARTPEC-9: wait for AXIS OS 13.** DetectX's YOLOv8 models do not work correctly on ARTPEC-9 cameras running firmware older than OS 13. The model can load and run, but a firmware bug causes incorrect, high-confidence detections. You must wait until AXIS OS 13 is released for your camera and upgrade before deploying DetectX 5.x. ARTPEC-8 is not affected by this firmware issue.
 
 My [earlier YOLOv5 article]({% post_url 2025-07-14-DetectX-Custom_Object_Detection %}) introduced the training-to-camera workflow. The updated [DetectX repository](https://github.com/pandosme/DetectX) now provides the training, export and ACAP build instructions for **YOLOv8**.

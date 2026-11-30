@@ -628,3 +628,29 @@ label:focus-visible {
 .news-title { margin: 6px 0 4px; font-size: 1.1rem; }
 .news-text p { margin: 0 0 6px; }
 .news-link { font-size: 0.9rem; }
+
+/* Download / source box near the top of ACAP posts (_includes/get-acap.html) */
+article.post .post-content .get-acap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 24px;
+  padding: 14px 16px;
+  background: #f8f9fb;
+  border: 1px solid #e3e7ee;
+  border-radius: 8px;
+}
+article.post .post-content .get-acap-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #007bff;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+article.post .post-content .get-acap-btn:hover { background: #0062cc; color: #fff; }
+article.post .post-content .get-acap-btn--github { background: #24292f; }
+article.post .post-content .get-acap-btn--github:hover { background: #000; }
+article.post .post-content .get-acap-note { flex-basis: 100%; font-size: 0.9rem; color: #666; }
