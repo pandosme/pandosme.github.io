@@ -11,7 +11,7 @@ Sometimes the most useful camera feature is one that lets you add your own visua
 
 ![User interface](/assets/svg-dashboard.png)
 
-{% include get-acap.html dl="svg-overlay|SVG Overlay (ZIP)" github="https://github.com/pandosme/overlay" note="The ZIP has .eap files for aarch64 and armv7hf." %}
+{% include get-acap.html dl="svg-overlay|SVG Overlay (ZIP)" note="The ZIP has .eap files for aarch64 and armv7hf." %}
 
 ---
 
