@@ -1,4 +1,4 @@
-# News entries for /news/. Newest first (the page also sorts by date).
+# News entries for the front page (/). Newest first (the page also sorts by date).
 #
 # Fields:
 #   date:  YYYY-MM-DD                      (required)
@@ -8,6 +8,8 @@
 #   text:  One or two sentences, Markdown OK (required)
 #   link:  URL or /path to read more       (optional)
 #   version: e.g. "3.2.0"                  (optional, shown as a badge)
+#   image: /assets/x.png                  (optional thumbnail; default is the
+#                                          image of the post that link points to)
 #
 # Add a new type: add it here AND in news_types below.
 #

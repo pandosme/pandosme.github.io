@@ -1,0 +1,140 @@
+{%- comment -%}
+  Entries live in _data/news.yml. Articles (_posts) from the same period
+  are added automatically as type "article". Items older than max_age_days are hidden:
+  at build time (Liquid) and again in the browser (JS), since GitHub Pages
+  only rebuilds when something is pushed.
+{%- endcomment -%}
+{%- assign max_age_days = site.data.news.max_age_days | default: 90 -%}
+{%- assign max_age_s = max_age_days | times: 86400 -%}
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign cutoff_s = now_s | minus: max_age_s -%}
+{%- assign types = site.data.news.news_types -%}
+{%- assign items = site.data.news.items | sort: "date" | reverse -%}
+
+{%- assign kept_types = "" -%}
+{%- for item in items -%}
+  {%- assign ts = item.date | date: "%s" | plus: 0 -%}
+  {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: item.type | append: "," -%}{%- endif -%}
+{%- endfor -%}
+{%- for post in site.posts -%}
+  {%- assign ts = post.date | date: "%s" | plus: 0 -%}
+  {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: "article," -%}{%- endif -%}
+{%- endfor -%}
+{%- assign kept_list = kept_types | split: "," -%}
+
+<div class="home-header news-header">
+  <h1>News</h1>
+  <p>Things worth knowing from the last {{ max_age_days | divided_by: 30 }} months: new articles, ACAP releases, AXIS OS changes and other updates.</p>
+  <a class="articles-button" href="/articles/">Browse all {{ site.posts.size }} articles →</a>
+</div>
+
+<div class="news-filter" role="group" aria-label="Filter news">
+  <button type="button" class="news-chip is-active" data-filter="all" aria-pressed="true">All <span class="news-count">{{ kept_list | size }}</span></button>
+{%- for t in types -%}
+{%- assign n = kept_list | where_exp: "x", "x == t.id" | size -%}
+{%- if n > 0 %}
+  <button type="button" class="news-chip" data-filter="{{ t.id }}" aria-pressed="false">{{ t.label }} <span class="news-count">{{ n }}</span></button>
+{%- endif -%}
+{%- endfor %}
+</div>
+
+<ul class="news-list" data-max-age-days="{{ max_age_days }}">
+{%- for item in items -%}
+{%- assign ts = item.date | date: "%s" | plus: 0 -%}
+{%- if ts >= cutoff_s -%}
+{%- assign t = types | where: "id", item.type | first %}
+{%- assign thumb = item.image -%}
+{%- if thumb == nil and item.link -%}
+  {%- assign linked = site.posts | where: "url", item.link | first -%}
+  {%- if linked -%}{%- assign thumb = linked.image -%}{%- endif -%}
+{%- endif %}
+  <li class="news-item{% if thumb %} has-thumb{% endif %}" data-type="{{ item.type }}" data-date="{{ item.date | date: '%Y-%m-%d' }}">
+    {%- if thumb %}
+    <a class="news-thumb" href="{{ item.link | default: '#' }}"{% if item.link contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" loading="lazy"></a>
+    {%- endif %}
+    <div class="news-body">
+    <div class="news-meta">
+      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%B %-d, %Y" }}</time>
+      <span class="news-tag news-tag--{{ item.type }}">{% if t %}{{ t.label }}{% else %}{{ item.type }}{% endif %}</span>
+      {%- if item.version %}<span class="news-version">v{{ item.version }}</span>{% endif %}
+    </div>
+    <h3 class="news-title">{{ item.title }}</h3>
+    <div class="news-text">{{ item.text | markdownify }}</div>
+    {%- if item.link %}
+    <a class="news-link" href="{{ item.link }}"{% if item.link contains '://' %} target="_blank" rel="noopener"{% endif %}>Read more →</a>
+    {%- endif %}
+    </div>
+  </li>
+{%- endif -%}
+{%- endfor -%}
+{%- assign at = types | where: "id", "article" | first -%}
+{%- for post in site.posts -%}
+{%- assign ts = post.date | date: "%s" | plus: 0 -%}
+{%- if ts >= cutoff_s %}
+  <li class="news-item{% if post.image %} has-thumb{% endif %}" data-type="article" data-date="{{ post.date | date: '%Y-%m-%d' }}">
+    {%- if post.image %}
+    <a class="news-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy"></a>
+    {%- endif %}
+    <div class="news-body">
+    <div class="news-meta">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <span class="news-tag news-tag--article">{% if at %}{{ at.label }}{% else %}Article{% endif %}</span>
+    </div>
+    <h3 class="news-title">{{ post.title | escape }}</h3>
+    <div class="news-text"><p>{{ post.excerpt | strip_html | truncate: 220 }}</p></div>
+    <a class="news-link" href="{{ post.url | relative_url }}">Read article →</a>
+    </div>
+  </li>
+{%- endif -%}
+{%- endfor %}
+</ul>
+<p class="news-empty"{% if kept_list.size > 0 %} hidden{% endif %}>No news from the last {{ max_age_days | divided_by: 30 }} months. See <a href="/articles/">Articles</a>.</p>
+<p class="news-more"><a class="articles-button" href="/articles/">All articles →</a></p>
+
+<script>
+(function () {
+  var list = document.querySelector('.news-list');
+  var maxDays = parseInt(list.getAttribute('data-max-age-days'), 10) || 90;
+  var cutoff = Date.now() - maxDays * 86400000;
+
+  // Drop items that have aged out since the last build.
+  document.querySelectorAll('.news-item').forEach(function (it) {
+    if (new Date(it.getAttribute('data-date') + 'T00:00:00').getTime() < cutoff) it.remove();
+  });
+
+  // News entries and articles are rendered in two runs; merge them newest first.
+  Array.prototype.slice.call(list.querySelectorAll('.news-item'))
+    .sort(function (a, b) {
+      return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+    })
+    .forEach(function (it) { list.appendChild(it); });
+
+  var items = document.querySelectorAll('.news-item');
+  var chips = document.querySelectorAll('.news-chip');
+
+  // Recount chips; hide chips with nothing left.
+  chips.forEach(function (chip) {
+    var f = chip.getAttribute('data-filter');
+    var n = 0;
+    items.forEach(function (it) { if (f === 'all' || it.getAttribute('data-type') === f) n++; });
+    var c = chip.querySelector('.news-count');
+    if (c) c.textContent = n;
+    if (f !== 'all') chip.hidden = n === 0;
+  });
+  document.querySelector('.news-empty').hidden = items.length > 0;
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      items.forEach(function (it) {
+        it.hidden = !(f === 'all' || it.getAttribute('data-type') === f);
+      });
+    });
+  });
+})();
+</script>
