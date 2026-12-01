@@ -15,7 +15,7 @@
 #
 # Items older than max_age_days are hidden automatically (build time + in the
 # browser). They can stay in this file as history.
-max_age_days: 90
+max_age_days: 182
 
 news_types:
   - id: article
