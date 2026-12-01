@@ -1,6 +1,7 @@
 {%- comment -%}
   Entries live in _data/news.yml. Articles (_posts) from the same period
-  are added automatically as type "article". Items older than max_age_days are hidden:
+  are added automatically as type "article", unless a news item in the
+  same period already links to that article. Items older than max_age_days are hidden:
   at build time (Liquid) and again in the browser (JS), since GitHub Pages
   only rebuilds when something is pushed.
 {%- endcomment -%}
@@ -12,12 +13,18 @@
 {%- assign items = site.data.news.items | sort: "date" | reverse -%}
 
 {%- assign kept_types = "" -%}
+{%- assign linked_urls = "|" -%}
 {%- for item in items -%}
   {%- assign ts = item.date | date: "%s" | plus: 0 -%}
-  {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: item.type | append: "," -%}{%- endif -%}
+  {%- if ts >= cutoff_s -%}
+    {%- assign kept_types = kept_types | append: item.type | append: "," -%}
+    {%- if item.link -%}{%- assign linked_urls = linked_urls | append: item.link | append: "|" -%}{%- endif -%}
+  {%- endif -%}
 {%- endfor -%}
 {%- for post in site.posts -%}
   {%- assign ts = post.date | date: "%s" | plus: 0 -%}
+  {%- assign key = "|" | append: post.url | append: "|" -%}
+  {%- if ts >= cutoff_s and linked_urls contains key -%}{%- assign ts = 0 -%}{%- endif -%}
   {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: "article," -%}{%- endif -%}
 {%- endfor -%}
 {%- assign kept_list = kept_types | split: "," -%}
@@ -70,6 +77,8 @@
 {%- assign at = types | where: "id", "article" | first -%}
 {%- for post in site.posts -%}
 {%- assign ts = post.date | date: "%s" | plus: 0 -%}
+{%- assign key = "|" | append: post.url | append: "|" -%}
+{%- if linked_urls contains key -%}{%- assign ts = 0 -%}{%- endif -%}
 {%- if ts >= cutoff_s %}
   <li class="news-item{% if post.image %} has-thumb{% endif %}" data-type="article" data-date="{{ post.date | date: '%Y-%m-%d' }}">
     {%- if post.image %}
