@@ -34,7 +34,7 @@ items:
     type: other
     title: "Worth a look: Weston Blieden's (Moshe) ACAPs"
     text: Weston Blieden (Moshe) builds ACAPs that extend what an Axis camera can do on its own. Remote access over Tailscale, WireGuard, ZeroTier, NetBird or OpenVPN; device health charts and export to Prometheus, InfluxDB or MQTT; BACnet and Sparkplug for building and factory systems; recording export, an on-camera event rule engine and Whisper subtitles. He also has step-by-step recipes for real problems, such as giving remote access to a camera behind a 4G router.
-    link: https://mo3he.github.io/
+    link: https://axis.mohome.net/
 
   - date: 2026-11-29
     type: acap
