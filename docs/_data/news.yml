@@ -63,7 +63,7 @@ items:
     title: HandGesture 5.0.0
     version: "5.0.0"
     text: Retrained hand detector and gesture classifier. Each hand is cropped from full-resolution video, so accuracy on real hands is 93–96 % (up from about 74 %) and distant hands are found. 15 gestures, a configurable gesture threshold, and time-based voting so passing hand shapes do not fire events.
-    link: /acap/2024/09/13/Hand-Gestures.html
+    link: /acap/2024/09/12/Hand-Gestures.html
 
   - date: 2026-09-02
     type: acap
