@@ -600,6 +600,7 @@ label:focus-visible {
   padding: 4px 0 4px 18px;
   margin: 0 0 28px;
 }
+.news-item[data-type="article"]  { border-left-color: #2e8b57; }
 .news-item[data-type="acap"]     { border-left-color: #007bff; }
 .news-item[data-type="axis-os"]  { border-left-color: #f0a500; }
 .news-item[data-type="node-red"] { border-left-color: #8f0000; }
@@ -620,6 +621,7 @@ label:focus-visible {
   background: #eef1f5;
   color: #555;
 }
+.news-tag--article  { background: #e8f5ec; color: #1e6b37; }
 .news-tag--acap     { background: #e6f0ff; color: #0056b3; }
 .news-tag--axis-os  { background: #fff4d6; color: #8a5a00; }
 .news-tag--node-red { background: #fbe9e9; color: #8f0000; }

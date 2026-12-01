@@ -4,7 +4,8 @@ title: News
 permalink: /news/
 ---
 {%- comment -%}
-  Entries live in _data/news.yml. Items older than max_age_days are hidden:
+  Entries live in _data/news.yml. Articles (_posts) from the same period
+  are added automatically as type "article". Items older than max_age_days are hidden:
   at build time (Liquid) and again in the browser (JS), since GitHub Pages
   only rebuilds when something is pushed.
 {%- endcomment -%}
@@ -20,9 +21,13 @@ permalink: /news/
   {%- assign ts = item.date | date: "%s" | plus: 0 -%}
   {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: item.type | append: "," -%}{%- endif -%}
 {%- endfor -%}
+{%- for post in site.posts -%}
+  {%- assign ts = post.date | date: "%s" | plus: 0 -%}
+  {%- if ts >= cutoff_s -%}{%- assign kept_types = kept_types | append: "article," -%}{%- endif -%}
+{%- endfor -%}
 {%- assign kept_list = kept_types | split: "," -%}
 
-<p class="news-intro">Things worth knowing from the last {{ max_age_days | divided_by: 30 }} months: ACAP releases, AXIS OS changes and other updates.</p>
+<p class="news-intro">Things worth knowing from the last {{ max_age_days | divided_by: 30 }} months: new articles, ACAP releases, AXIS OS changes and other updates.</p>
 
 <div class="news-filter" role="group" aria-label="Filter news">
   <button type="button" class="news-chip is-active" data-filter="all" aria-pressed="true">All <span class="news-count">{{ kept_list | size }}</span></button>
@@ -52,6 +57,21 @@ permalink: /news/
     {%- endif %}
   </li>
 {%- endif -%}
+{%- endfor -%}
+{%- assign at = types | where: "id", "article" | first -%}
+{%- for post in site.posts -%}
+{%- assign ts = post.date | date: "%s" | plus: 0 -%}
+{%- if ts >= cutoff_s %}
+  <li class="news-item" data-type="article" data-date="{{ post.date | date: '%Y-%m-%d' }}">
+    <div class="news-meta">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <span class="news-tag news-tag--article">{% if at %}{{ at.label }}{% else %}Article{% endif %}</span>
+    </div>
+    <h3 class="news-title">{{ post.title | escape }}</h3>
+    <div class="news-text"><p>{{ post.excerpt | strip_html | truncate: 220 }}</p></div>
+    <a class="news-link" href="{{ post.url | relative_url }}">Read article →</a>
+  </li>
+{%- endif -%}
 {%- endfor %}
 </ul>
 <p class="news-empty"{% if kept_list.size > 0 %} hidden{% endif %}>No news from the last {{ max_age_days | divided_by: 30 }} months. See <a href="/">Articles</a>.</p>
@@ -66,6 +86,13 @@ permalink: /news/
   document.querySelectorAll('.news-item').forEach(function (it) {
     if (new Date(it.getAttribute('data-date') + 'T00:00:00').getTime() < cutoff) it.remove();
   });
+
+  // News entries and articles are rendered in two runs; merge them newest first.
+  Array.prototype.slice.call(list.querySelectorAll('.news-item'))
+    .sort(function (a, b) {
+      return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+    })
+    .forEach(function (it) { list.appendChild(it); });
 
   var items = document.querySelectorAll('.news-item');
   var chips = document.querySelectorAll('.news-chip');

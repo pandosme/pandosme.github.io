@@ -3,6 +3,7 @@
 # Fields:
 #   date:  YYYY-MM-DD                      (required)
 #   type:  acap | axis-os | node-red | other   (required, drives label + filter)
+#          ("article" is reserved: posts from _posts are added automatically)
 #   title: Short headline                  (required)
 #   text:  One or two sentences, Markdown OK (required)
 #   link:  URL or /path to read more       (optional)
@@ -15,6 +16,8 @@
 max_age_days: 90
 
 news_types:
+  - id: article
+    label: New article
   - id: acap
     label: ACAP update
   - id: axis-os

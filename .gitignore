@@ -8,5 +8,6 @@ library
 local_gitpage.sh
 docs/.bundle
 AGENT.md
-
-
+*.log
+.claude/
+coming_articles/
