@@ -626,25 +626,25 @@ label:focus-visible {
 .news-tag--node-red { background: #fbe9e9; color: #8f0000; }
 .news-version { font-family: monospace; }
 
-/* Thumbnail beside the text; stacks on top on narrow screens */
+/* Small thumbnail beside the text, also on phones */
 .news-item.has-thumb {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 18px;
+  grid-template-columns: 88px 1fr;
+  gap: 16px;
   align-items: start;
 }
-.news-thumb { display: block; }
+.news-thumb { display: block; margin-top: 4px; }
 .news-thumb img {
   display: block;
-  width: 140px;
-  height: 92px;
+  width: 88px;
+  height: 58px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 5px;
   background: #f0f2f5;
 }
 @media (max-width: 600px) {
-  .news-item.has-thumb { grid-template-columns: 1fr; gap: 10px; }
-  .news-thumb img { width: 100%; height: 160px; }
+  .news-item.has-thumb { grid-template-columns: 64px 1fr; gap: 12px; }
+  .news-thumb img { width: 64px; height: 44px; }
 }
 
 .news-header { margin-bottom: 8px; }
