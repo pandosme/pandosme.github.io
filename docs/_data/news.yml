@@ -38,6 +38,13 @@ items:
 
   - date: 2026-12-01
     type: other
+    title: "Podcast: Vibe Coding at the Edge"
+    text: I talked with Steve Kenny on Security Tech Talk about ACAP as edge middleware, Node-RED and MQTT on the camera, and how LLMs let people build camera apps by describing what they want in plain English. We also cover why testing still matters before anything goes into production, custom detection models such as hand gestures, and where this is heading. There is a [short video clip on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7533539993563164674/); the full interview is on the podcast.
+    link: https://securitytechtalk.captivate.fm/episode/vibe-coding-at-the-edge-how-natural-language-and-llms-are-transforming-acap-development
+    image: /assets/security-tech-talk-28.jpg
+
+  - date: 2026-12-01
+    type: other
     title: "Worth a look: Weston Blieden's (Moshe) ACAPs"
     text: Weston Blieden (Moshe) builds ACAPs that extend what an Axis camera can do on its own. Remote access over Tailscale, WireGuard, ZeroTier, NetBird or OpenVPN; device health charts and export to Prometheus, InfluxDB or MQTT; BACnet and Sparkplug for building and factory systems; recording export, an on-camera event rule engine and Whisper subtitles. He also has step-by-step recipes for real problems, such as giving remote access to a camera behind a 4G router.
     link: https://axis.mohome.net/
