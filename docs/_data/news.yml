@@ -30,6 +30,12 @@ news_types:
     label: Other
 
 items:
+  - date: 2026-12-02
+    type: other
+    title: Tell me how you use my work
+    text: I rarely hear what people do with my ACAPs, Node-RED recipes, articles and videos, and that is what tells me what to build next. There is now a short form where you can tell me what you use, where and why. Only the story is required; only I read it, and nothing is used for marketing or tracking.
+    link: https://feedback.juhlin.me/?from=https%3A%2F%2Fpandosme.github.io%2F
+
   - date: 2026-12-01
     type: other
     title: "Worth a look: Weston Blieden's (Moshe) ACAPs"
