@@ -56,7 +56,7 @@ items:
     title: Out of Place 1.0.0
     version: "1.0.0"
     text: New ACAP that reports when something is left behind, taken away or moved in the scene and stays that way. People, vehicles and lighting changes are ignored. Reports go out as a camera event and on MQTT, with a before and after image. Runs on the camera with no neural network. Formerly called Scene Change.
-    link: /acap/2026/11/30/out-of-place.html
+    link: https://github.com/pandosme/OutOfPlace/releases/tag/v1.0.0
 
   - date: 2026-10-21
     type: acap
