@@ -99,6 +99,19 @@ img {
   background: #f5d000;
 }
 
+.nav-story {
+  background: #007bff;
+  color: #fff !important;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  transition: background 0.2s;
+}
+.nav-story:hover {
+  background: #0062cc;
+}
+
 /* Hamburger toggle (CSS-only) */
 .nav-toggle-checkbox {
   display: none;
@@ -532,7 +545,8 @@ article.page img {
     transform: rotate(-45deg) translate(5px, -5px);
   }
 
-  .nav-coffee {
+  .nav-coffee,
+  .nav-story {
     text-align: center;
   }
 
