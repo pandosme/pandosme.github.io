@@ -3,7 +3,7 @@ layout: post
 title: "Publishing Axis AOA Counters over LoRaWAN"
 date: 2026-03-18
 categories: [ACAP]
-image: /assets/ai-b100-banner.png
+image: /assets/lorawan-integration-cover.png
 ---
 
 Axis cameras running Axis Object Analytics can count people, vehicles, and other objects with high accuracy — but getting those counts out of a remote or network-constrained site has always been a friction point. This article shows how to bridge that gap using the **AI-B100 LoRaWAN Bridge** from AI Embedded Nordic and a dedicated ACAP, sending live counter data over LoRaWAN without any internet connection or cloud subscription.

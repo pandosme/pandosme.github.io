@@ -4,7 +4,7 @@ title: "Run Your YOLOv8 Models on Axis Cameras"
 date: 2026-10-05
 categories: [ACAP]
 excerpt: "Deploy YOLOv8 models on ARTPEC-8 cameras with DetectX 5.x. ARTPEC-9 users must wait for AXIS OS 13."
-image: /assets/yolov8.png
+image: /assets/detectx-yolov8-cover.png
 ---
 
 Have a YOLOv8 model trained to detect the objects that matter to your application? **DetectX 5.x** runs an exported, quantized TFLite version of that model on an Axis camera, without a separate inference server. Integrators can use the detections through MQTT, ONVIF events or HTTP.

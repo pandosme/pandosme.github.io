@@ -4,7 +4,7 @@ title: "Voice Command on Axis Devices"
 date: 2026-07-09
 categories: [ACAP]
 excerpt: "Use an Axis device as a voice command input: detect speech locally, recognize short commands externally, and publish keyword matches over MQTT."
-image: /assets/voice-transcript.png
+image: /assets/voice-command-cover.png
 ---
 
 **Voice Command** turns an Axis device with a microphone into a voice command input for your automations. It is designed to recognize short spoken commands and publish matching commands over MQTT—not to provide general-purpose or long-form transcription.
