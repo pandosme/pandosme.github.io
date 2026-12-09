@@ -9,7 +9,8 @@
   {%- assign items = include.dl | split: "," -%}
   {%- for item in items -%}
   {%- assign parts = item | strip | split: "|" %}
-  <a class="get-acap-btn" href="https://dl.juhlin.me/{{ parts[0] | strip }}">&#11015; Download {{ parts[1] | strip }}</a>
+  {%- comment -%} full referrer so dl.juhlin.me/Umami can tell which post the download came from {%- endcomment %}
+  <a class="get-acap-btn" href="https://dl.juhlin.me/{{ parts[0] | strip }}" referrerpolicy="no-referrer-when-downgrade">&#11015; Download {{ parts[1] | strip }}</a>
   {%- endfor -%}
   {%- endif -%}
   {%- if include.github %}
