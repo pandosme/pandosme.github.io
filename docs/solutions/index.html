@@ -1,0 +1,74 @@
+---
+layout: default
+title: Solutions
+permalink: /solutions/
+---
+{%- comment -%}
+  The catalog (_data/catalog.yml) as cards. Retired entries are left out.
+  Umami: "solutions-filter" when a chip filter is chosen (filter=<chip>);
+  card clicks are ordinary page views of /solutions/<id>/.
+{%- endcomment -%}
+{%- assign items = site.data.catalog | where_exp: "s", "s.status != 'retired'" -%}
+<div class="home-header">
+  <h1>Solutions</h1>
+  <p>Apps for Axis cameras that you can install today. Each page says which cameras it runs on, what else it needs, and how results reach your system.</p>
+</div>
+
+{%- assign chips = "ARTPEC-8,ARTPEC-9,aarch64,armv7hf" | split: "," -%}
+<div class="news-filter" role="group" aria-label="Filter by camera">
+  <button type="button" class="news-chip is-active" data-filter="all" aria-pressed="true">All <span class="news-count">{{ items | size }}</span></button>
+  {%- for c in chips -%}
+  {%- assign n = items | where_exp: "s", "s.needs.chips contains c" | size -%}
+  {%- if n > 0 %}
+  <button type="button" class="news-chip" data-filter="{{ c }}" aria-pressed="false">{{ c }} <span class="news-count">{{ n }}</span></button>
+  {%- endif -%}
+  {%- endfor %}
+</div>
+<p class="solutions-hint">Not sure which your camera has? ARTPEC-8 and ARTPEC-9 cameras are aarch64. The camera's web interface shows the architecture under <em>System &gt; About</em>.</p>
+
+<div class="cards-grid">
+  {%- for s in items -%}
+  {%- assign latest = site.data.releases[s.repo] | first %}
+  <a class="card solution-card" href="/solutions/{{ s.id }}/" data-chips="{{ s.needs.chips | join: ' ' }}">
+    {%- if s.image %}
+    <div class="card-image"><img src="{{ s.image }}" alt="{{ s.name | escape }}" loading="lazy"></div>
+    {%- else %}
+    <div class="card-placeholder"></div>
+    {%- endif %}
+    <div class="card-body">
+      <h3 class="card-title">{{ s.name | escape }}
+        <span class="solution-status solution-status--{{ s.status }}">{{ s.status }}</span>
+      </h3>
+      <p class="card-excerpt">{{ s.tagline | escape }}</p>
+      <span class="card-date">{{ s.needs.chips | join: " · " }}{% if latest %} · {{ latest.tag }}{% endif %}</span>
+    </div>
+  </a>
+  {%- endfor %}
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.news-chip');
+  var cards = document.querySelectorAll('.solution-card');
+  // ARTPEC-8/9 cameras are aarch64, so the aarch64 filter includes them.
+  var implies = { 'aarch64': ['aarch64', 'ARTPEC-8', 'ARTPEC-9'] };
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      var accept = implies[f] || [f];
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function (card) {
+        var have = (card.getAttribute('data-chips') || '').split(' ');
+        var show = f === 'all' || have.some(function (h) { return accept.indexOf(h) >= 0; });
+        card.style.display = show ? '' : 'none';
+      });
+      if (f !== 'all' && window.umami && typeof window.umami.track === 'function')
+        window.umami.track('solutions-filter', { filter: f });
+    });
+  });
+})();
+</script>

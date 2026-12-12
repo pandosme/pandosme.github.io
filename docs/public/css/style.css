@@ -704,3 +704,40 @@ article.post .post-content .get-acap-btn:hover { background: #0062cc; color: #ff
 article.post .post-content .get-acap-btn--github { background: #24292f; }
 article.post .post-content .get-acap-btn--github:hover { background: #000; }
 article.post .post-content .get-acap-note { flex-basis: 100%; font-size: 0.9rem; color: #666; }
+
+/* ── Solutions (_layouts/solution.html, /solutions/) ── */
+.solution-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.solution-header h1 { margin: 0; }
+.solution-tagline { font-size: 1.15rem; color: #444; margin: 8px 0 20px; }
+.solution-status {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+.solution-status--active     { background: #e6f4ea; color: #1e6b37; }
+.solution-status--maintained { background: #eef1f5; color: #4a5568; }
+.solution-status--retired    { background: #fbe9e9; color: #8f0000; }
+.solution-image, .solution-video img { width: 100%; border-radius: 10px; display: block; }
+.solution-video {
+  position: relative; display: block; width: 100%; padding: 0; border: 0;
+  background: #000; border-radius: 10px; cursor: pointer; overflow: hidden;
+}
+.solution-video img { opacity: 0.85; aspect-ratio: 16 / 9; object-fit: cover; }
+.solution-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 72px; height: 50px; border-radius: 12px; background: #f00; color: #fff;
+  font-size: 24px; line-height: 50px; text-align: center;
+}
+.solution-video:hover .solution-play { background: #c00; }
+.solution-video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+.solution-needs { border-collapse: collapse; width: 100%; margin-bottom: 8px; }
+.solution-needs th, .solution-needs td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+.solution-needs th { width: 140px; color: #666; font-weight: 600; }
+.solution-howto { font-size: 0.92rem; color: #555; }
+.solution-links li { margin: 6px 0; }
+.solution-release { border: 1px solid #e3e7ee; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.solution-release summary { cursor: pointer; }
+.solution-release-notes { font-size: 0.93rem; }
+.solution-disclaimer { margin-top: 36px; font-size: 0.85rem; color: #888; border-top: 1px solid #e9ecef; padding-top: 12px; }
+.solutions-hint { font-size: 0.88rem; color: #777; margin: 6px 0 18px; }
+.solution-card .card-title .solution-status { margin-left: 6px; }

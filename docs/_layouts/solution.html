@@ -1,0 +1,126 @@
+---
+layout: default
+---
+{%- comment -%}
+  One solution page, driven by _data/catalog.yml (entry with id == page.solution)
+  and _data/releases.json (written by scripts/sync-releases.mjs). The page's own
+  Markdown body is shown after Install: put setup and integration details there.
+
+  Umami events (all carry solution=<id>):
+    solution-video         video facade clicked (the embed is loaded on click)
+    solution-install-seen  the Install section scrolled into view (once per view)
+    download-click         a download button (from _includes/get-acap.html)
+    solution-github        the source link
+    solution-article       an article link
+    solution-link          another resource link
+    solution-release       a release's notes opened
+  The server-side "download" event (dl.juhlin.me) confirms the file was served.
+{%- endcomment -%}
+{%- assign s = site.data.catalog | where: "id", page.solution | first -%}
+{%- if s -%}
+{%- assign rel = site.data.releases[s.repo] -%}
+{%- assign latest = rel | first -%}
+<article class="post solution" data-solution="{{ s.id }}">
+  <div class="post-content">
+    <p class="breadcrumb"><a href="/solutions/">Solutions</a> / {{ s.name | escape }}</p>
+    <header class="solution-header">
+      <h1>{{ s.name | escape }}</h1>
+      <span class="solution-status solution-status--{{ s.status }}">{{ s.status }}</span>
+      {%- if latest %}<span class="news-version">{{ latest.tag }}</span>{% endif %}
+    </header>
+    <p class="solution-tagline">{{ s.tagline | escape }}</p>
+
+    {%- if s.video %}
+    <button type="button" class="solution-video" data-video="{{ s.video }}" aria-label="Play video">
+      <img src="https://i.ytimg.com/vi/{{ s.video }}/hqdefault.jpg" alt="Video: {{ s.name | escape }}" loading="lazy">
+      <span class="solution-play" aria-hidden="true">&#9654;</span>
+    </button>
+    {%- elsif s.image %}
+    <img class="solution-image" src="{{ s.image }}" alt="{{ s.name | escape }}">
+    {%- endif %}
+
+    <h2>Will it run on my camera?</h2>
+    <table class="solution-needs">
+      <tr><th>Cameras</th><td>{{ s.needs.chips | join: ", " }}</td></tr>
+      {%- if s.needs.axis_os %}<tr><th>AXIS OS</th><td>{{ s.needs.axis_os }}</td></tr>{% endif %}
+      {%- if s.needs.other %}<tr><th>Also needs</th><td>{{ s.needs.other | join: "<br>" }}</td></tr>{% endif %}
+      {%- if s.integrates %}<tr><th>Results via</th><td>{{ s.integrates | join: ", " }}</td></tr>{% endif %}
+      {%- if latest %}<tr><th>Latest</th><td>{{ latest.tag }}, {{ latest.date | date: "%B %-d, %Y" }}</td></tr>{% endif %}
+    </table>
+
+    <h2 id="install">Install</h2>
+    {%- capture dl -%}{%- for d in s.downloads -%}{{ d.id }}|{{ d.label }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+    {%- if s.repo -%}{%- capture gh -%}https://github.com/{{ site.github_username }}/{{ s.repo }}{%- endcapture -%}{%- endif -%}
+    {% include get-acap.html dl=dl github=gh note=s.download_note solution=s.id %}
+    <p class="solution-howto">Install the <code>.eap</code> in the camera's web interface under <em>Apps</em>, then open the app's settings page.</p>
+
+    {{ content }}
+
+    {%- if s.posts or s.links %}
+    <h2>Learn more</h2>
+    <ul class="solution-links">
+      {%- for slug in s.posts -%}
+      {%- assign p = site.posts | where_exp: "p", "p.path contains slug" | first -%}
+      {%- if p %}
+      <li><a href="{{ p.url | relative_url }}" data-umami-event="solution-article" data-umami-event-solution="{{ s.id }}" data-umami-event-target="{{ p.url }}">{{ p.title | escape }}</a> <span class="card-date">{{ p.date | date: "%B %Y" }}</span></li>
+      {%- endif -%}
+      {%- endfor -%}
+      {%- for l in s.links %}
+      <li><a href="{{ l.url }}" rel="noopener" data-umami-event="solution-link" data-umami-event-solution="{{ s.id }}" data-umami-event-target="{{ l.url }}">{{ l.title | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if rel and rel.size > 0 %}
+    <h2>What changed</h2>
+    {%- for r in rel limit: 3 %}
+    <details class="solution-release"{% if forloop.first %} open{% endif %} data-release="{{ r.tag }}">
+      <summary><strong>{{ r.tag }}</strong> <span class="card-date">{{ r.date | date: "%B %-d, %Y" }}</span></summary>
+      <div class="solution-release-notes">{{ r.notes | markdownify }}</div>
+      <p><a href="{{ r.url }}" rel="noopener">Release on GitHub</a></p>
+    </details>
+    {%- endfor %}
+    {%- if rel.size > 3 %}<p><a href="https://github.com/{{ site.github_username }}/{{ s.repo }}/releases" rel="noopener">All releases</a></p>{% endif %}
+    {%- endif %}
+
+    <p class="solution-disclaimer">Shared as personal work by Fred Juhlin. Not an Axis product and not supported by Axis. Questions and stories: <a href="https://feedback.juhlin.me/?from={{ page.url | absolute_url | url_encode }}">share yours</a>.</p>
+  </div>
+</article>
+
+<script>
+(function () {
+  var sol = {{ s.id | jsonify }};
+  function track(name, data) {
+    if (window.umami && typeof window.umami.track === 'function') {
+      data = data || {}; data.solution = sol;
+      window.umami.track(name, data);
+    }
+  }
+  var v = document.querySelector('.solution-video');
+  if (v) v.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-video') + '?autoplay=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    f.className = 'solution-video-frame';
+    v.replaceWith(f);
+    track('solution-video', { video: v.getAttribute('data-video') });
+  });
+  var inst = document.getElementById('install');
+  if (inst && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { track('solution-install-seen'); io.disconnect(); }
+    });
+    io.observe(inst);
+  }
+  document.querySelectorAll('.solution-release').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) track('solution-release', { release: d.getAttribute('data-release') }); });
+  });
+  document.querySelectorAll('.get-acap-btn--github').forEach(function (a) {
+    a.addEventListener('click', function () { track('solution-github'); });
+  });
+})();
+</script>
+{%- else -%}
+<p>Unknown solution "{{ page.solution }}". Add it to _data/catalog.yml.</p>
+{%- endif -%}

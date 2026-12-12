@@ -1,0 +1,88 @@
+{
+ "AI-B100": [
+  {
+   "date": "2026-09-05",
+   "name": "Version 2.0.0",
+   "notes": "Manage AI-B100 version 2.x",
+   "tag": "v2.0.0",
+   "url": "https://github.com/pandosme/AI-B100/releases/tag/v2.0.0",
+   "version": "2.0.0"
+  },
+  {
+   "date": "2026-07-05",
+   "name": "AI-B100 1.2.0",
+   "notes": "AI-B100 AOA and Radar ACAP release 1.2.0.\\n\\nArtifacts:\\n- AI-B100_AOA_1_2_0_aarch64.eap\\n- AI-B100_AOA_1_2_0_armv7hf.eap\\n- AI-B100_Radar_1_2_0_aarch64.eap\\n- AI-B100_Radar_1_2_0_armv7hf.eap",
+   "tag": "v1.2.0",
+   "url": "https://github.com/pandosme/AI-B100/releases/tag/v1.2.0",
+   "version": "1.2.0"
+  }
+ ],
+ "DataQ": [],
+ "DetectX": [
+  {
+   "date": "2026-10-16",
+   "name": "v5.1.0",
+   "notes": "**Full Changelog**: https://github.com/pandosme/DetectX/compare/v5.0.0...v5.1.0",
+   "tag": "v5.1.0",
+   "url": "https://github.com/pandosme/DetectX/releases/tag/v5.1.0",
+   "version": "5.1.0"
+  },
+  {
+   "date": "2026-09-23",
+   "name": "v5.0.0",
+   "notes": "**Full Changelog**: https://github.com/pandosme/DetectX/compare/v4.1.1...v5.0.0",
+   "tag": "v5.0.0",
+   "url": "https://github.com/pandosme/DetectX/releases/tag/v5.0.0",
+   "version": "5.0.0"
+  },
+  {
+   "date": "2026-06-25",
+   "name": "v4.1.1",
+   "notes": "## What's Changed\n* Minor fixes improving runnability of built acap  by @gusran in https://github.com/pandosme/DetectX/pull/1\n* Shellscript housekeeping by @joakimr-axis in https://github.com/pandosme/DetectX/pull/6\n\n## New Contributors\n* @gusran made their first contribution in https://github.com/pandosme/DetectX/pull/1\n\n**Full Changelog**: https://github.com/pandosme/DetectX/commits/v4.1.1\n\n## What's Changed\n* Minor fixes improving runnability of built acap  by @gusran in https://github.com/pandosme/DetectX/pull/1\n* Shellscript housekeeping by @joakimr-axis in https://github.com/pandosme/DetectX/pull/6\n\n## New Contributors\n* @gusran made their first contribution in https://github.com/pandosme/DetectX/pull/1\n\n**Full Changelog**: https://github.com/pandosme/DetectX/commits/v4.1.1",
+   "tag": "v4.1.1",
+   "url": "https://github.com/pandosme/DetectX/releases/tag/v4.1.1",
+   "version": "4.1.1"
+  }
+ ],
+ "HandGesture": [
+  {
+   "date": "2026-10-16",
+   "name": "v5.1.0",
+   "notes": "**Full Changelog**: https://github.com/pandosme/HandGesture/compare/latest...v5.1.0",
+   "tag": "v5.1.0",
+   "url": "https://github.com/pandosme/HandGesture/releases/tag/v5.1.0",
+   "version": "5.1.0"
+  }
+ ],
+ "OutOfPlace": [
+  {
+   "date": "2026-11-30",
+   "name": "Out of Place 1.0.0",
+   "notes": "First public release of Out of Place: reports when something in the scene is left behind, taken away or moved and stays that way, with a before/after image, as a camera event and on MQTT. Runs on the camera, no server.\n\n- Package: `Out_of_Place_latest_aarch64.eap` (signed, aarch64). Requires AXIS OS 12.11 or later.\n- Setup and details: see README.",
+   "tag": "v1.0.0",
+   "url": "https://github.com/pandosme/OutOfPlace/releases/tag/v1.0.0",
+   "version": "1.0.0"
+  }
+ ],
+ "Timelapse3": [
+  {
+   "date": "2026-12-12",
+   "name": "Timelapse 3.2.0",
+   "notes": "Timelapse 3.2.0 for Axis cameras (aarch64).\n\n- `Timelapse3.zip`: package, README and LICENSE\n- `Timelapse3_latest_aarch64.eap`: package only (stable name; the app installs as Timelapse2)\n\n### Changes\n- Downloads use `Name_YYYY-MM-DD_1-day.mp4` (or `7-days`). Archive dates use the\n  local archive cutoff; live exports use the download date. Duration is the captured\n  first-to-last time span rounded up to whole days, with a minimum of one.\n- New manual and scheduled archives use `Name_YYYY-MM-DD_1days.mp4` (or\n  `7days`) in the archive list, on disk, and for downloads. Existing archives retain\n  their stored names; the archive list shows the download name when it can be derived.\n  Internal archive IDs\n  and hidden staging files keep retries safe; an existing different archive is never overwritten.\n- Write the archive index atomically and retain the sealed recording if the index cannot be saved.\n- Check archive frame coverage and decoded frame count against the snapshot used for its index.\n  Verification decodes the finished video and can increase archive processing time.\n- Start a fresh live recording at the local calendar cutoff, even if the encoder is busy.\n  Sealed recordings are queued on disk and retried after restart or an archive failure.",
+   "tag": "v3.2.0",
+   "url": "https://github.com/pandosme/Timelapse3/releases/tag/v3.2.0",
+   "version": "3.2.0"
+  }
+ ],
+ "Voice-Command": [
+  {
+   "date": "2026-10-21",
+   "name": "Voice Command 1.3.0",
+   "notes": "Voice Command for Axis cameras: on-camera Silero speech detection, external Wyoming Whisper recognition, keyword-gated commands, and guided installer calibration. The aarch64 EAP is attached below. An external Wyoming Whisper server is required.",
+   "tag": "1.3.0",
+   "url": "https://github.com/pandosme/Voice-Command/releases/tag/1.3.0",
+   "version": "1.3.0"
+  }
+ ],
+ "overlay": []
+}

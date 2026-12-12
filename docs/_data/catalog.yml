@@ -1,0 +1,184 @@
+# Solutions catalog: the site's front door for integrators (/solutions/).
+#
+# One entry per solution. Pages: docs/solutions/<id>.md (front matter
+# `solution: <id>`) renders with _layouts/solution.html. Release history comes
+# from _data/releases.json, which .github/workflows/sync-releases.yml refreshes
+# nightly from each entry's GitHub repo; a new release there also adds a news
+# entry. Nothing else needs editing when you release.
+#
+# Fields:
+#   id:         page slug, /solutions/<id>/                       (required)
+#   name:       display name                                      (required)
+#   tagline:    one line, what it does for the integrator         (required)
+#   status:     active | maintained | retired                     (required)
+#                 active      new features are coming
+#                 maintained  works, gets fixes, no new features planned
+#                 retired     kept for reference; not on the index page
+#   repo:       GitHub repository under pandosme, for releases    (optional)
+#   image:      card / header image                               (optional)
+#   downloads:  list of { id, label }: dl.juhlin.me ids from the stats repo's
+#               acaps.json (add new ids there, not here)          (optional)
+#   download_note: one line under the buttons                     (optional)
+#   needs:      what the camera needs; `chips` uses ARTPEC-8, ARTPEC-9,
+#               aarch64, armv7hf so the index can filter           (required)
+#   integrates: how results leave the camera (MQTT, events, ...)  (optional)
+#   video:      YouTube id                                        (optional)
+#   posts:      articles, as _posts file names without .md        (optional)
+#   links:      other resources, list of { title, url }           (optional)
+
+- id: detectx
+  name: DetectX
+  tagline: Run your own trained YOLOv8 object-detection model inside the camera.
+  status: active
+  repo: DetectX
+  image: /assets/detectx-yolov8-cover.png
+  downloads:
+    - { id: detectx-artpec8, label: ARTPEC-8 }
+    - { id: detectx-artpec9, label: ARTPEC-9 }
+  download_note: ARTPEC-9 needs AXIS OS 13 or later.
+  needs:
+    chips: [ARTPEC-8, ARTPEC-9]
+    axis_os: "12 or later (ARTPEC-9: 13 or later)"
+    other: [A YOLOv8 model exported with DetectX's tools, or the built-in COCO model]
+  integrates: [MQTT, Camera events, HTTP crop export, SD card capture]
+  posts: [2026-10-05-detectx-yolov8]
+  links:
+    - { title: "Model contract: what a model must look like", url: "https://github.com/pandosme/DetectX/blob/main/docs/MODEL_CONTRACT.md" }
+    - { title: "Training guide", url: "https://github.com/pandosme/DetectX/blob/main/docs/TRAINING.md" }
+
+- id: detectx-ppe
+  name: DetectX PPE
+  tagline: Detect missing hard hats, masks and vests, with a ready-trained model.
+  status: maintained
+  image: /assets/ppe_demo.png
+  downloads:
+    - { id: detectx-ppe, label: DetectX PPE (ZIP) }
+  download_note: Built on DetectX 4.x (YOLOv5).
+  needs:
+    chips: [ARTPEC-8, ARTPEC-9]
+  integrates: [MQTT, Camera events, HTTP crop export]
+  posts: [2025-10-28-DetectX_PPE]
+
+- id: detectx-face
+  name: DetectX Face
+  tagline: Detect faces and capture cropped face images for other systems.
+  status: maintained
+  image: /assets/face_capture.png
+  downloads:
+    - { id: detectx-face, label: DetectX Face (ZIP) }
+  download_note: Built on DetectX 4.x (YOLOv5).
+  needs:
+    chips: [ARTPEC-8, ARTPEC-9]
+  integrates: [MQTT, Camera events, HTTP crop export]
+  posts: [2025-08-28-DetectX_Face]
+
+- id: hand-gestures
+  name: Hand Gestures
+  tagline: Touchless interaction - trigger actions with hand gestures in front of a camera.
+  status: maintained
+  repo: HandGesture
+  image: /assets/hand-gesture-cover.png
+  downloads:
+    - { id: hand-gestures-artpec8, label: ARTPEC-8 }
+    - { id: hand-gestures-artpec9, label: ARTPEC-9 }
+  download_note: ARTPEC-9 needs AXIS OS 13 or later.
+  needs:
+    chips: [ARTPEC-8, ARTPEC-9]
+    axis_os: "12 or later (ARTPEC-9: 13 or later)"
+  integrates: [MQTT, Camera events]
+  video: GYcOC71_BoM
+  posts: [2024-09-13-Hand-Gestures]
+
+- id: out-of-place
+  name: Out of Place
+  tagline: Reports when something is left behind, taken away or moved, with before and after images.
+  status: active
+  repo: OutOfPlace
+  image: /assets/outofplace.png
+  downloads:
+    - { id: outofplace-aarch64, label: aarch64 }
+  download_note: Signed package.
+  needs:
+    chips: [aarch64]
+    axis_os: "12.11 or later"
+  integrates: [MQTT, Camera events]
+  posts: [2026-11-30-out-of-place]
+
+- id: dataq
+  name: DataQ
+  tagline: Turns camera and radar detections, paths and counters into clean MQTT data.
+  status: active
+  repo: DataQ
+  image: /assets/object_detection.png
+  downloads:
+    - { id: dataq, label: DataQ (ZIP) }
+  download_note: The ZIP includes DataQ and DataQ Radar for both architectures.
+  needs:
+    chips: [aarch64, armv7hf]
+    other: [An MQTT broker]
+  integrates: [MQTT, Grafana (dataq-store)]
+  video: Ubswnj7uLOA
+  posts: [2025-01-18-DataQ, 2026-12-10-dataq-grafana]
+  links:
+    - { title: "dataq-store: MongoDB + Grafana stack", url: "https://github.com/pandosme/dataq-store" }
+
+- id: timelapse
+  name: Timelapse 3
+  tagline: Record timelapse video on the camera's SD card as MP4.
+  status: active
+  repo: Timelapse3
+  image: /assets/timelapse3.png
+  downloads:
+    - { id: timelapse3, label: Timelapse 3 (ZIP) }
+  download_note: For armv7hf cameras, use Timelapse 2.
+  needs:
+    chips: [aarch64]
+    axis_os: "12 or 13"
+    other: [SD card]
+  integrates: [Web UI download]
+  posts: [2026-08-08-Timelapse3]
+
+- id: voice-command
+  name: Voice Command
+  tagline: Use the camera's microphone for short voice commands, published over MQTT.
+  status: active
+  repo: Voice-Command
+  image: /assets/voice-command-cover.png
+  downloads:
+    - { id: voice-command-eap, label: .eap (aarch64) }
+    - { id: voice-command, label: ZIP (aarch64 + armv7hf) }
+  needs:
+    chips: [aarch64, armv7hf]
+    axis_os: "12 or 13"
+    other: [A microphone, An external Wyoming Whisper server, An MQTT broker]
+  integrates: [MQTT]
+  posts: [2026-07-09-voice-transcript-acap]
+
+- id: aoa-lorawan
+  name: AOA Counter over LoRaWAN
+  tagline: Publish AXIS Object Analytics counters over LoRaWAN, with no internet at the site.
+  status: maintained
+  repo: AI-B100
+  image: /assets/lorawan-integration-cover.png
+  downloads:
+    - { id: ai-b100-aoa-aarch64, label: aarch64 }
+    - { id: ai-b100-aoa-armv7hf, label: armv7hf }
+  needs:
+    chips: [aarch64, armv7hf]
+    other: [AXIS Object Analytics, A LoRaWAN transmitter (see the article)]
+  integrates: [LoRaWAN]
+  posts: [2026-03-18-axis-aoa-counter-lorawan]
+
+- id: svg-overlay
+  name: SVG Overlay
+  tagline: Draw any SVG graphics on the camera stream, updated over HTTP or MQTT.
+  status: maintained
+  repo: overlay
+  image: /assets/svg.jpeg
+  downloads:
+    - { id: svg-overlay, label: SVG Overlay (ZIP) }
+  download_note: The ZIP has .eap files for aarch64 and armv7hf.
+  needs:
+    chips: [aarch64, armv7hf]
+  integrates: [HTTP, MQTT]
+  posts: [2026-02-20-SVG-Overlay]
